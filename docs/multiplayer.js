@@ -1,5 +1,5 @@
 /**
- * MyBUPGI v1.6.0 — Online Co-op Multiplayer, Private Groups, Voice & Text Chat
+ * MyBUPGI v1.6.3 — Online Co-op Multiplayer, Private Groups, Voice & Text Chat
  * Uses PeerJS (WebRTC DataChannel + MediaStream) so it runs 100% over HTTPS on GitHub Pages
  * with zero backend server required.
  */
@@ -127,6 +127,7 @@
       roster.forEach((p, id) => {
         if (id !== myPeerId) sendToUnity("OnPeerJoined", { id: p.id, name: p.name, colorIndex: p.colorIndex || 0 });
       });
+      notifyOverlayState();
     },
     onUnityLocalState: function (jsonStr) {
       try {
@@ -620,6 +621,26 @@
     }
   }
 
+  // ---- Game pause integration ------------------------------------------
+  // The group/chat drawers are DOM overlays stacked above the WebGL canvas, so
+  // Unity keeps running behind them. Report their state so the game can freeze
+  // instead of letting the player get shot while typing a message.
+  function notifyOverlayState() {
+    const g = $("mp-group-drawer");
+    const c = $("mp-chat-drawer");
+    const open = !!((g && g.classList.contains("open")) || (c && c.classList.contains("open")));
+    sendToUnity("OnBrowserOverlay", open ? "1" : "0");
+  }
+
+  // Called from Unity (C# -> jslib) when a run starts, so overlays never cover it.
+  window.mybupgiCloseOverlays = function () {
+    const g = $("mp-group-drawer");
+    const c = $("mp-chat-drawer");
+    if (g) g.classList.remove("open");
+    if (c) c.classList.remove("open");
+    notifyOverlayState();
+  };
+
   function openPanel(which) {
     const g = $("mp-group-drawer");
     const c = $("mp-chat-drawer");
@@ -717,6 +738,15 @@
     updateRoomUI();
     updateMicUI();
     renderRoster();
+
+    // Mirror drawer open/close into Unity so the world pauses while typing.
+    if (typeof MutationObserver === "function") {
+      const overlayObserver = new MutationObserver(notifyOverlayState);
+      ["mp-group-drawer", "mp-chat-drawer"].forEach((id) => {
+        const el = $(id);
+        if (el) overlayObserver.observe(el, { attributes: true, attributeFilter: ["class"] });
+      });
+    }
 
     // Auto-join if opened with ?room=XXXXXX invite link
     const params = new URLSearchParams(window.location.search);

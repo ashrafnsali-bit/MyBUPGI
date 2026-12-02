@@ -69,6 +69,15 @@ public class GameManager : MonoBehaviour
             director.AddComponent<LevelDirector>();
         }
 
+        // Pause menu (Esc / P, plus pointer-lock loss reported by the browser).
+        // The browser calls SendMessage("PauseMenu", ...), so the component must
+        // live on a GameObject with that exact name.
+        if (Object.FindFirstObjectByType<PauseMenu>() == null)
+        {
+            GameObject pause = new GameObject("PauseMenu");
+            pause.AddComponent<PauseMenu>();
+        }
+
         // Surprise & gifts layer (self-contained; no scene setup required).
         if (Object.FindFirstObjectByType<GameFeatures>() == null)
         {
@@ -489,6 +498,7 @@ public class GameManager : MonoBehaviour
 
         // Persist progress: a reload always resumes at the level after this one.
         LevelDirector.SaveClearedLevel(currentLevel);
+        Analytics.Track("level_complete", "{\"level\":" + currentLevel + ",\"score\":" + score + ",\"kills\":" + totalKills + "}");
         yield return new WaitForSeconds(4f);
 
         // Increment Level and generate a brand-new plan for it.
@@ -936,6 +946,8 @@ public class GameManager : MonoBehaviour
 
         try { GUIUtility.systemCopyBuffer = message; } catch (System.Exception) { }
 
+        Analytics.Track("share_result", "{\"score\":" + score + ",\"kills\":" + totalKills + ",\"level\":" + currentLevel + "}");
+
         if (shareFeedbackText != null)
         {
             Color c = shareFeedbackText.color;
@@ -972,6 +984,8 @@ public class GameManager : MonoBehaviour
         }
 
         SaveRecords();
+
+        Analytics.Track("run_end", "{\"score\":" + score + ",\"kills\":" + totalKills + ",\"level\":" + currentLevel + "}");
 
         // Stop the game world
         Time.timeScale = 0f;

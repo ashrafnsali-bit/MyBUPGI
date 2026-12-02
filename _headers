@@ -1,0 +1,31 @@
+/*
+ *  MyBUPGI — hosting headers (Netlify / Cloudflare Pages compatible).
+ *  GitHub Pages ignores this file; it is used when deploying through a host
+ *  that supports custom headers (see netlify.toml and README).
+ */
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), geolocation=(), payment=()
+
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=3600
+
+/docs/Build/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/docs/*.js
+  Cache-Control: public, max-age=600, must-revalidate
+
+/web/*
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/*.html
+  Cache-Control: public, max-age=300, must-revalidate

@@ -458,7 +458,7 @@ MonoBehaviour:
   currentCameraXRotation: 0
   topAngleView: 60
   bottomAngleView: -45
-  showFps: 1
+  showFps: 0
 --- !u!114 &11414154
 MonoBehaviour:
   m_ObjectHideFlags: 0

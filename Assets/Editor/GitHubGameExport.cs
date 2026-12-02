@@ -56,10 +56,12 @@ public static class GitHubGameExport
             Directory.CreateDirectory(exportDir);
         }
 
-        // CRITICAL FOR GITHUB PAGES: Enable Gzip + decompression fallback to shrink WebGL download size
-        // while staying compatible with GitHub Pages static hosting.
+        // CRITICAL FOR GITHUB PAGES: Brotli + decompression fallback gives the
+        // smallest download while staying compatible with static hosting that
+        // cannot set Content-Encoding per file (GitHub Pages). The fallback
+        // decoder is bundled into the loader, so no server config is required.
         PlayerSettings.WebGL.decompressionFallback = true;
-        PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
+        PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
 
         BuildPlayerOptions options = new BuildPlayerOptions
         {
@@ -76,6 +78,12 @@ public static class GitHubGameExport
         {
             // Create .nojekyll so GitHub Pages serves all assets and subdirectories
             File.WriteAllText(Path.Combine(exportDir, ".nojekyll"), "");
+
+            // Unity overwrites docs/index.html with its own template. Restore our
+            // custom Arabic game shell (SEO/OG tags, analytics bridge, pause
+            // pointer-lock wiring, service worker) from the version-controlled
+            // source in web/game-page.html.
+            RestoreWebOverrides(exportDir);
 
             Debug.Log("[GitHubGameExport] WebGL build succeeded -> docs/");
             if (showDialog)
@@ -101,6 +109,27 @@ public static class GitHubGameExport
             if (showDialog) EditorUtility.DisplayDialog("Build Failed", msg, "OK");
             else throw new System.Exception(msg);
         }
+    }
+
+    /// <summary>
+    /// Copies the hand-written game shell and first-party analytics files into
+    /// docs/ after Unity regenerates its default index.html.
+    /// </summary>
+    private static void RestoreWebOverrides(string exportDir)
+    {
+        string webDir = Path.Combine(Directory.GetCurrentDirectory(), "web");
+        if (!Directory.Exists(webDir)) return;
+
+        void CopyIfExists(string name, string targetName = null)
+        {
+            string src = Path.Combine(webDir, name);
+            if (!File.Exists(src)) return;
+            File.Copy(src, Path.Combine(exportDir, targetName ?? name), true);
+        }
+
+        CopyIfExists("game-page.html", "index.html");
+        CopyIfExists("analytics.js");
+        CopyIfExists("analytics-config.js");
     }
 
     [MenuItem("Tools/GitHub/2. Build Windows Executable (.exe)")]

@@ -36,7 +36,7 @@ public static class ArabicStrings
     public const string EliteKilled = "ﺔﻄﻘﻧ {0}+ !ﺔﺒﺨﻨﻟﺍ ﻭﺪﻋ ﻁﻮﻘﺳ";
     public const string DailyButton = "ﻡﻮﻴﻟﺍ ﺔﻳﺪﻫ ﻡﻼﺘﺳﺍ";
     public const string DailyClaimedButton = "ﺔﻳﺪﻬﻟﺍ ﻡﻼﺘﺳﺍ ﻢﺗ";
-    public const string DailyReward = "ﺔﻠﺒﻨﻗﻭ ﺔﻄﻘﻧ {0}+ :ﻡﻮﻴﻟﺍ ﺔﻳﺪﻫ";
+    public const string DailyReward = "ﺔﺤﺻ 25ﻭ ﺔﻠﺒﻨﻗ 2ﻭ ﺔﻄﻘﻧ {0}+ :ﻡﻮﻴﻟﺍ ﺔﻳﺪﻫ";
     public const string DailyAlready = "ًﺎﻘﺒﺴﻣ ﻡﻮﻴﻟﺍ ﺔﻳﺪﻫ ﺖﻤﻠﺘﺳﺍ";
     public const string AchievementToast = "{0} :ﺪﻳﺪﺟ ﺯﺎﺠﻧﺇ";
     public const string AchFirstBlood = "ﻞﺘﻗ ﻝﻭﺃ";
@@ -69,10 +69,10 @@ public static class ArabicStrings
     public const string ShareCopied = "!ﺔﺠﻴﺘﻨﻟﺍ ﺦﺴﻧ ﻢﺗ";
     public const string PlayButton = "ﺐﻌﻠﻟﺍ ﺃﺪﺑﺍ";
     public const string StartTagline = "!ﺔﻛﺮﻌﻤﻠﻟ ﺪﻌﺘﺳﺍ";
-    public const string ControlsCard = "ﺔﻠﺒﻨﻗ G | ﻢﻴﻘﻠﺗ R | ﺭﺎﻈﻨﻣ ﻦﻴﻤﻳ ﻚﻴﻠﻛ | ﺐﻳﻮﺼﺗ ﺱﻭﺎﻣ | ﺔﻛﺮﺣ WASD";
+    public const string ControlsCard = "ﻑﺎﻘﻳﺇ Esc | ﺀﻂﺑ F | ﺭﺎﻧﻮﺳ X | ﻉﺎﻓﺪﻧﺍ Shift | ﺔﻠﺒﻨﻗ G | ﺔﺌﺒﻌﺗ R | ﺐﻳﻮﺼﺗ ﺱﻭﺎﻣ | ﻙﺮﺤﺗ WASD";
     public const string StreakSharpshooter = "ﺔﻄﻘﻧ {0}+ !ﻑﺮﺘﺤﻣ ﺹﺎﻨﻗ";
     public const string DailyRewardPreview = "ﺔﺤﺻ 25+ | ﺔﻠﺒﻨﻗ 2 | ﺔﻄﻘﻧ 300+ :ﺓﺄﻓﺎﻜﻤﻟﺍ";
-    public const string DailyClaimedSummary = "!ﺔﻠﺒﻨﻗ 2ﻭ ﺔﻄﻘﻧ 300+ :ﻡﻼﺘﺳﻻﺍ ﻢﺗ";
+    public const string DailyClaimedSummary = "ﺔﺤﺻ 25ﻭ ﺔﻠﺒﻨﻗ 2ﻭ ﺔﻄﻘﻧ 300+ :ﻡﻼﺘﺳﻻﺍ ﻢﺗ";
     public const string SonarDetected = "!ﺀﺍﺪﻋﺃ {0} ﺪﺻﺭ ﻢﺗ :ﺭﺎﻧﻮﺳ";
     public const string SonarNone = "!ﺔﻨﻣﺁ ﺔﻘﻄﻨﻤﻟﺍ :ﺭﺎﻧﻮﺳ";
     public const string GrenadeMultiHit = "ﺔﻄﻘﻧ {1}+ | ﺀﺍﺪﻋﺃ {0} !ﺮﻣﺪﻣ ﺭﺎﺠﻔﻧﺍ";
@@ -89,4 +89,25 @@ public static class ArabicStrings
     public const string AbilitySonarCd = "ﺙ {0} :ﺭﺎﻧﻮﺳ";
     public const string AbilityDoubleJump = "[Space] :ﺝﻭﺩﺰﻣ ﺰﻔﻗ";
     public const string GiftBeaconLabel = "ﻡ {0} :ﺔﻀﻣﺎﻏ ﺔﻳﺪﻫ";
+
+    // Pause menu / overlays
+    public const string PauseTitle = "ﺖﻗﺆﻣ ﻑﺎﻘﻳﺇ";
+    public const string PauseSubtitle = "ًﺎﻌﻳﺮﺳ ًﺎﺴﻔﻧ ﺬﺧ — ﺔﻔﻗﻮﺘﻣ ﺔﺒﻌﻠﻟﺍ";
+    public const string PauseResume = "ﺐﻌﻠﻟﺍ ﻑﺎﻨﺌﺘﺳﺍ";
+    public const string PauseRestart = "ﻯﻮﺘﺴﻤﻟﺍ ﺓﺩﺎﻋﺇ";
+    public const string PauseHowTo = "ﺐﻌﻠﻟﺍ ﺔﻘﻳﺮﻃ";
+    public const string PauseBack = "ﻉﻮﺟﺭ";
+    public const string PauseSound = "ﺕﻮﺼﻟﺍ";
+    public const string PauseMute = "ﺕﻮﺼﻟﺍ ﻢﺘﻛ";
+    public const string PauseUnmute = "ﺕﻮﺼﻟﺍ ﻞﻴﻐﺸﺗ";
+    public const string PauseFullscreen = "ﺔﺷﺎﺸﻟﺍ ﺀﻞﻣ";
+    public const string PauseMainMenu = "ﺔﻴﺴﻴﺋﺮﻟﺍ ﺔﻤﺋﺎﻘﻟﺍ";
+    public const string PauseHint = "ﺖﻗﺆﻤﻟﺍ ﻑﺎﻘﻳﻺﻟ P ﻭﺃ Esc";
+    public const string PauseHelpBody1 = "ﺐﻳﻮﺼﺘﻠﻟ ﺱﻭﺎﻤﻟﺍ | ﺔﻛﺮﺤﻠﻟ WASD";
+    public const string PauseHelpBody2 = "ﺔﻠﺒﻨﻘﻟ G | ﺔﺌﺒﻌﺘﻟﺍ ﺓﺩﺎﻋﻹ R";
+    public const string PauseHelpBody3 = "ﺰﻔﻘﻠﻟ Space | ﻉﺎﻓﺪﻧﻼﻟ Shift";
+    public const string PauseHelpBody4 = "ﻦﻣﺰﻟﺍ ﺀﻂﺒﻟ F | ﺭﺎﻧﻮﺴﻠﻟ X";
+    public const string PauseHelpBody5 = "ﺔﺒﻌﻠﻟﺍ ﻑﺎﻘﻳﻹ P ﻭﺃ Esc";
+    public const string PauseVolumeValue = "ﺕﻮﺼﻟﺍ ﻯﻮﺘﺴﻣ: %{0}";
+    public const string PauseSaved = "ًﺎﻴﺋﺎﻘﻠﺗ ﻅﻮﻔﺤﻣ ﻚﻣﺪﻘﺗ";
 }

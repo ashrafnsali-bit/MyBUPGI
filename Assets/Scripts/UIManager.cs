@@ -249,18 +249,19 @@ public class UIManager : MonoBehaviour
         hBgRt.anchorMin = new Vector2(0, 0);
         hBgRt.anchorMax = new Vector2(0, 0);
         hBgRt.pivot = new Vector2(0, 0);
-        hBgRt.anchoredPosition = new Vector2(36, 36);
-        hBgRt.sizeDelta = new Vector2(340, 92);
+        hBgRt.anchoredPosition = new Vector2(28, 28);
+        hBgRt.sizeDelta = new Vector2(360, 206);
 
         GameObject healthObj = new GameObject("HealthText");
         healthObj.transform.SetParent(hpBgObj.transform, false);
         healthText = healthObj.AddComponent<Text>();
-        UIStyle.ConfigureArabicText(healthText, 30, Color.white, true);
+        UIStyle.ConfigureArabicText(healthText, 27, Color.white, true);
         RectTransform hrt = healthText.GetComponent<RectTransform>();
-        hrt.anchorMin = Vector2.zero;
-        hrt.anchorMax = Vector2.one;
-        hrt.offsetMin = new Vector2(12, 22);
-        hrt.offsetMax = new Vector2(-12, -4);
+        hrt.anchorMin = new Vector2(0, 1);
+        hrt.anchorMax = new Vector2(1, 1);
+        hrt.pivot = new Vector2(0.5f, 1);
+        hrt.anchoredPosition = new Vector2(0, -10);
+        hrt.sizeDelta = new Vector2(-28, 34);
 
         // Health Bar Track
         GameObject trackObj = new GameObject("HealthBarTrack");
@@ -268,10 +269,10 @@ public class UIManager : MonoBehaviour
         Image trackImg = trackObj.AddComponent<Image>();
         trackImg.color = new Color(0.15f, 0.20f, 0.28f, 1f);
         RectTransform tRt = trackObj.GetComponent<RectTransform>();
-        tRt.anchorMin = new Vector2(0, 0);
-        tRt.anchorMax = new Vector2(1, 0);
-        tRt.pivot = new Vector2(0.5f, 0);
-        tRt.anchoredPosition = new Vector2(0, 12);
+        tRt.anchorMin = new Vector2(0, 1);
+        tRt.anchorMax = new Vector2(1, 1);
+        tRt.pivot = new Vector2(0.5f, 1);
+        tRt.anchoredPosition = new Vector2(0, -52);
         tRt.sizeDelta = new Vector2(-28, 12);
         
         // Health Bar Trail
@@ -307,45 +308,34 @@ public class UIManager : MonoBehaviour
         aBgRt.anchorMin = new Vector2(1, 1);
         aBgRt.anchorMax = new Vector2(1, 1);
         aBgRt.pivot = new Vector2(1, 1);
-        aBgRt.anchoredPosition = new Vector2(-28, -22);
-        aBgRt.sizeDelta = new Vector2(220, 72);
+        aBgRt.anchoredPosition = new Vector2(-24, -20);
+        aBgRt.sizeDelta = new Vector2(220, 118);
 
         GameObject ammoObj = new GameObject("AmmoText");
         ammoObj.transform.SetParent(ammoBgObj.transform, false);
         ammoText = ammoObj.AddComponent<Text>();
-        UIStyle.ConfigureArabicText(ammoText, 34, Color.white, true);
+        UIStyle.ConfigureArabicText(ammoText, 32, Color.white, true);
         RectTransform art = ammoText.GetComponent<RectTransform>();
-        art.anchorMin = Vector2.zero;
+        art.anchorMin = new Vector2(0, 0.44f);
         art.anchorMax = Vector2.one;
-        art.offsetMin = Vector2.zero;
-        art.offsetMax = Vector2.zero;
+        art.offsetMin = new Vector2(0, 2);
+        art.offsetMax = new Vector2(0, -2);
 
-        // 7. Grenades UI (Rounded pill below ammo)
-        GameObject grenadeBgObj = new GameObject("GrenadePanelBG");
-        grenadeBgObj.transform.SetParent(hudRoot.transform, false);
-        Image grenadeBgImg = grenadeBgObj.AddComponent<Image>();
-        UIStyle.StyleCard(grenadeBgImg, new Color(0.05f, 0.08f, 0.13f, 0.84f));
-        RectTransform gBgRt = grenadeBgObj.GetComponent<RectTransform>();
-        gBgRt.anchorMin = new Vector2(1, 1);
-        gBgRt.anchorMax = new Vector2(1, 1);
-        gBgRt.pivot = new Vector2(1, 1);
-        gBgRt.anchoredPosition = new Vector2(-28, -104);
-        gBgRt.sizeDelta = new Vector2(170, 54);
-
+        // 7. Grenades (same card as ammo, so the right side is one compact readout)
         GameObject grenadeObj = new GameObject("GrenadeText");
-        grenadeObj.transform.SetParent(grenadeBgObj.transform, false);
+        grenadeObj.transform.SetParent(ammoBgObj.transform, false);
         grenadesText = grenadeObj.AddComponent<Text>();
-        UIStyle.ConfigureArabicText(grenadesText, 24, Color.white, true);
+        UIStyle.ConfigureArabicText(grenadesText, 20, new Color(0.86f, 0.92f, 1f), true);
         RectTransform grt = grenadesText.GetComponent<RectTransform>();
-        grt.anchorMin = Vector2.zero;
-        grt.anchorMax = Vector2.one;
-        grt.offsetMin = Vector2.zero;
-        grt.offsetMax = Vector2.zero;
+        grt.anchorMin = new Vector2(0, 0);
+        grt.anchorMax = new Vector2(1, 0.44f);
+        grt.offsetMin = new Vector2(0, 4);
+        grt.offsetMax = new Vector2(0, -2);
 
         UpdateHealth(100);
         UpdateAmmo(30, 90);
         UpdateGrenades(3);
-        SetupAbilitiesPanel(hudRoot.transform);
+        SetupAbilitiesPanel(hpBgObj.transform);
         SetupGiftBeaconUI(hudRoot.transform);
 
         // Start overlay created LAST with dedicated high sortingOrder so it sits above all HUD & GameManager announcements
@@ -354,19 +344,13 @@ public class UIManager : MonoBehaviour
 
     private void SetupAbilitiesPanel(Transform parent)
     {
-        abilitiesPanel = new GameObject("AbilitiesPanelBG");
-        abilitiesPanel.transform.SetParent(parent, false);
-        Image bg = abilitiesPanel.AddComponent<Image>();
-        UIStyle.StyleCard(bg, new Color(0.05f, 0.08f, 0.13f, 0.84f));
-        RectTransform rt = abilitiesPanel.GetComponent<RectTransform>();
-        rt.anchorMin = new Vector2(0, 0);
-        rt.anchorMax = new Vector2(0, 0);
-        rt.pivot = new Vector2(0, 0);
-        rt.anchoredPosition = new Vector2(36, 140); // Directly above bottom-left Health bar
-        rt.sizeDelta = new Vector2(340, 174);
+        // Everything lives inside the single bottom-left status card (the health
+        // card passed in as parent) so health, shield and abilities never split
+        // into two competing panels.
+        abilitiesPanel = parent.gameObject;
 
         GameObject topAccent = new GameObject("Accent");
-        topAccent.transform.SetParent(abilitiesPanel.transform, false);
+        topAccent.transform.SetParent(parent, false);
         Image accImg = topAccent.AddComponent<Image>();
         accImg.color = new Color(0f, 0.82f, 1f, 0.9f);
         RectTransform accRt = topAccent.GetComponent<RectTransform>();
@@ -376,19 +360,19 @@ public class UIManager : MonoBehaviour
         accRt.offsetMin = new Vector2(0, -3);
         accRt.offsetMax = Vector2.zero;
 
-        shieldText = CreateAbilityRow(abilitiesPanel.transform, "ShieldText", -22, 20, Color.white);
+        shieldText = CreateAbilityRow(parent, "ShieldText", -80, 19, Color.white);
         shieldText.text = ArabicUI.Format(ArabicStrings.ShieldTemplate, 250, 250);
 
         GameObject sTrack = new GameObject("ShieldTrack");
-        sTrack.transform.SetParent(abilitiesPanel.transform, false);
+        sTrack.transform.SetParent(parent, false);
         Image stImg = sTrack.AddComponent<Image>();
         stImg.color = new Color(0.14f, 0.20f, 0.30f, 1f);
         RectTransform stRt = sTrack.GetComponent<RectTransform>();
         stRt.anchorMin = new Vector2(0, 1);
         stRt.anchorMax = new Vector2(1, 1);
         stRt.pivot = new Vector2(0.5f, 1);
-        stRt.anchoredPosition = new Vector2(0, -44);
-        stRt.sizeDelta = new Vector2(-28, 10);
+        stRt.anchoredPosition = new Vector2(0, -96);
+        stRt.sizeDelta = new Vector2(-28, 9);
 
         GameObject sFill = new GameObject("ShieldFill");
         sFill.transform.SetParent(sTrack.transform, false);
@@ -400,11 +384,9 @@ public class UIManager : MonoBehaviour
         shieldBarFill.offsetMin = Vector2.zero;
         shieldBarFill.offsetMax = Vector2.zero;
 
-        dashStatusText = CreateAbilityRow(abilitiesPanel.transform, "DashText", -72, 19, new Color(0.25f, 1f, 0.55f));
-        slowMoStatusText = CreateAbilityRow(abilitiesPanel.transform, "SlowMoText", -100, 19, new Color(0.25f, 1f, 0.55f));
-        sonarStatusText = CreateAbilityRow(abilitiesPanel.transform, "SonarText", -128, 19, new Color(0.25f, 1f, 0.55f));
-        Text djText = CreateAbilityRow(abilitiesPanel.transform, "DoubleJumpText", -154, 16, new Color(0.75f, 0.83f, 0.94f));
-        djText.text = ArabicStrings.AbilityDoubleJump;
+        dashStatusText = CreateAbilityRow(parent, "DashText", -122, 16, new Color(0.25f, 1f, 0.55f));
+        slowMoStatusText = CreateAbilityRow(parent, "SlowMoText", -148, 16, new Color(0.25f, 1f, 0.55f));
+        sonarStatusText = CreateAbilityRow(parent, "SonarText", -174, 16, new Color(0.25f, 1f, 0.55f));
     }
 
     private Text CreateAbilityRow(Transform parent, string name, float yOffset, int fontSize, Color color)
@@ -433,8 +415,8 @@ public class UIManager : MonoBehaviour
         rt.anchorMin = new Vector2(0.5f, 1f);
         rt.anchorMax = new Vector2(0.5f, 1f);
         rt.pivot = new Vector2(0.5f, 1f);
-        rt.anchoredPosition = new Vector2(0, -108);
-        rt.sizeDelta = new Vector2(390, 48);
+        rt.anchoredPosition = new Vector2(0, -146);
+        rt.sizeDelta = new Vector2(390, 46);
 
         GameObject txtObj = new GameObject("GiftBeaconText");
         txtObj.transform.SetParent(giftBeaconObj.transform, false);
@@ -520,7 +502,7 @@ public class UIManager : MonoBehaviour
     {
         if (healthText != null)
         {
-            healthText.text = ArabicUI.Format(ArabicStrings.HealthTemplate, health);
+            healthText.text = ArabicUI.Format(ArabicStrings.HealthTemplate, health + "/" + maxHealth);
         }
 
         if (healthBarFill != null)
@@ -533,11 +515,22 @@ public class UIManager : MonoBehaviour
     {
         if (ammoText != null)
         {
-            ammoText.text = current.ToString() + " / " + max.ToString();
+            string reserve = max >= 999 ? InfiniteSymbol() : max.ToString();
+            ammoText.text = current.ToString() + " / " + reserve;
             if (current == 0) ammoText.color = Color.red;
             else if (current <= 3) ammoText.color = new Color(1f, 0.78f, 0.15f, 1f);
             else ammoText.color = Color.white;
         }
+    }
+
+    /// <summary>
+    /// The bundled Arabic font is a subset and may not contain U+221E, so only
+    /// use the infinity sign when the active font actually has that glyph.
+    /// </summary>
+    private string InfiniteSymbol()
+    {
+        Font font = ammoText != null ? ammoText.font : null;
+        return (font != null && font.HasCharacter('\u221E')) ? "\u221E" : "999+";
     }
 
     public void UpdateReloadPrompt(int currentInMag, int reserveAmmo, bool isReloading)
@@ -914,17 +907,7 @@ public class UIManager : MonoBehaviour
         Image playImg = playObj.AddComponent<Image>();
         Button playBtn = playObj.AddComponent<Button>();
         UIStyle.StyleButton(playBtn, playImg, new Color(0.11f, 0.72f, 0.36f, 1f), true);
-        playBtn.onClick.AddListener(() =>
-        {
-            startOverlay.SetActive(false);
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
-            Time.timeScale = 1f;
-            PlayerHealth ph = FindFirstObjectByType<PlayerHealth>();
-            if (ph != null) ph.ResetSpawnProtection();
-            GameAudio.PlayWaveStart();
-            if (GameManager.instance != null) GameManager.instance.OnPlayerStartedGame();
-        });
+        playBtn.onClick.AddListener(StartGame);
         RectTransform playRt = playObj.GetComponent<RectTransform>();
         playRt.anchorMin = new Vector2(0.5f, 0f);
         playRt.anchorMax = new Vector2(0.5f, 0f);
@@ -1019,6 +1002,29 @@ public class UIManager : MonoBehaviour
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
+        // "Restart level" reloads the scene and jumps straight back into the run.
+        if (PauseMenu.AutoStartAfterReload)
+        {
+            PauseMenu.AutoStartAfterReload = false;
+            StartGame();
+        }
+    }
+
+    /// <summary>Shared by the Play button and the pause menu's restart action.</summary>
+    public void StartGame()
+    {
+        if (startOverlay != null) startOverlay.SetActive(false);
+        GamePause.ResetState();
+        Analytics.CloseBrowserOverlays();
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+        Time.timeScale = 1f;
+        PlayerHealth ph = FindFirstObjectByType<PlayerHealth>();
+        if (ph != null) ph.ResetSpawnProtection();
+        GameAudio.PlayWaveStart();
+        if (GameManager.instance != null) GameManager.instance.OnPlayerStartedGame();
+        Analytics.Track("game_start", "{\"level\":" + (LevelDirector.LastClearedLevel + 1) + "}");
     }
 
     private void RefreshDailyGiftButton()
@@ -1067,7 +1073,11 @@ public class UIManager : MonoBehaviour
 
         // Buff / event / achievement toasts (above the kill feed, below the announcement).
         buffText = CreateToastText(parent, "BuffText", new Vector2(0, 430), new Vector2(1200, 60), 34, new Color(0.4f, 0.95f, 1f));
-        eventTimerText = CreateToastText(parent, "EventTimerText", new Vector2(0, 385), new Vector2(1200, 60), 32, new Color(1f, 0.5f, 0.9f));
+        eventTimerText = CreateToastText(parent, "EventTimerText", Vector2.zero, new Vector2(780, 44), 24, new Color(1f, 0.55f, 0.9f));
+        RectTransform etr = eventTimerText.rectTransform;
+        etr.anchorMin = etr.anchorMax = new Vector2(0.5f, 1f);
+        etr.pivot = new Vector2(0.5f, 1f);
+        etr.anchoredPosition = new Vector2(0, -94);
         achievementText = CreateToastText(parent, "AchievementText", new Vector2(0, 340), new Vector2(1300, 70), 36, new Color(1f, 0.85f, 0.2f));
     }
 

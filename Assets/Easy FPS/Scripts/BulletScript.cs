@@ -24,8 +24,9 @@ public class BulletScript : MonoBehaviour {
 	public GameObject bloodEffect;
 	[Tooltip("Put Weapon layer and Player layer to ignore bullet raycast.")]
 	public LayerMask ignoreLayer;
-	// DIAGNOSTIC: Debug mode to show what bullets are hitting
-	public bool debugBullets = true;
+	// DIAGNOSTIC: Debug mode to show what bullets are hitting (off by default:
+	// per-bullet logging floods the browser console and costs frame time).
+	public bool debugBullets = false;
 	private bool hasDealtDamage = false; 
 
 
@@ -138,7 +139,7 @@ public class BulletScript : MonoBehaviour {
 				} catch { }
 
 				if (isEnemyTarget) {
-					Debug.LogWarning("Bullet hit an object tagged '" + hit.transform.tag + "' (" + hit.transform.name + ") but it has no EnemyAI component! Checking for other damageable components...");
+					if (debugBullets) Debug.LogWarning("Bullet hit an object tagged '" + hit.transform.tag + "' (" + hit.transform.name + ") but it has no EnemyAI component! Checking for other damageable components...");
 					// Some objects might have health scripts named differently
 					hit.transform.SendMessage("TakeDamage", damage, SendMessageOptions.DontRequireReceiver);
 					

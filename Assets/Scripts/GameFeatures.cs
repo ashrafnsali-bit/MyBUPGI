@@ -361,6 +361,7 @@ public class GameFeatures : MonoBehaviour
 
         PlayerPrefs.SetString(DailyKey, System.DateTime.UtcNow.ToString("yyyy-MM-dd"));
         PlayerPrefs.Save();
+        Analytics.Track("gift_claim", "{\"points\":300,\"grenades\":2,\"health\":25}");
         Announce(ArabicUI.Format(ArabicStrings.DailyReward, bonus), 3.2f);
     }
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ashrafnsali-bit.github.io/MyBUPGI/sitemap.xml

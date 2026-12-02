@@ -61,6 +61,9 @@ public class PlayerAbilities : MonoBehaviour
 
     void Update()
     {
+        // Freeze abilities while any pause overlay is open (pause menu or browser drawer).
+        if (GamePause.IsPaused) return;
+
         // 1. Handle Shield Regeneration
         HandleShieldRegen();
 
@@ -204,7 +207,7 @@ public class PlayerAbilities : MonoBehaviour
     {
         if (!isBulletTimeActive) return;
         isBulletTimeActive = false;
-        Time.timeScale = 1.0f;
+        if (!GamePause.IsPaused) Time.timeScale = 1.0f;
         Time.fixedDeltaTime = 0.02f;
     }
 

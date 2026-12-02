@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سياسة الخصوصية | MyBUPGI</title>
+  <meta name="description" content="سياسة الخصوصية في لعبة MyBUPGI: ما يُحفظ في متصفحك، وما لا نجمعه، وكيف تتحكم ببياناتك.">
+  <meta name="theme-color" content="#070b12">
+  <link rel="canonical" href="https://ashrafnsali-bit.github.io/MyBUPGI/privacy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="سياسة الخصوصية | MyBUPGI">
+  <meta property="og:description" content="ما يُحفظ محلياً في لعبة MyBUPGI وكيف تتحكم ببياناتك.">
+  <meta property="og:image" content="https://ashrafnsali-bit.github.io/MyBUPGI/web/og-cover.png">
+  <meta property="og:locale" content="ar_AR">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="web/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="web/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="web/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="MyBUPGI الرئيسية">
+        <span class="brand-mark">M</span>
+        <span>MY<em>BUPGI</em></span>
+      </a>
+      <nav class="nav" aria-label="التنقل">
+        <a href="./#features">المزايا</a>
+        <a href="./#how">كيف تلعب</a>
+        <a href="./#faq">الأسئلة</a>
+      </nav>
+      <a class="btn btn-sm" href="docs/" data-track="play_click">▶ العب الآن</a>
+    </div>
+  </header>
+
+  <main class="legal">
+    <div class="wrap">
+      <article class="panel">
+        <h1>سياسة الخصوصية</h1>
+        <div class="updated">آخر تحديث: 30 نوفمبر 2026</div>
+
+        <p>
+          MyBUPGI لعبة متصفح مجانية. صُمّمت هذه الصفحة لتشرح بوضوح ما يتم حفظه على جهازك،
+          وما قد يُرسل إلى خدمات خارجية عند استخدام ميزات معينة. لا نطلب إنشاء حساب،
+          ولا نطلب بريداً إلكترونياً أو رقم هاتف للعب.
+        </p>
+
+        <h2>1. ما يُحفظ محلياً على جهازك</h2>
+        <p>تستخدم اللعبة التخزين المحلي في المتصفح (localStorage) لحفظ:</p>
+        <ul>
+          <li>آخر مستوى تم إنجازه ونقاطك وأفضل نتيجة.</li>
+          <li>حالة الهدية اليومية حتى لا تُستلم أكثر من مرة في اليوم.</li>
+          <li>اسم اللاعب الذي تكتبه للمجموعات، ومستوى الصوت وإعدادات العرض.</li>
+          <li>ذاكرة مؤقتة لملفات اللعبة (Service Worker) لتسريع الفتح التالي.</li>
+        </ul>
+        <p>
+          هذه البيانات تبقى في متصفحك ولا تُرسل إلى خادم تابع لنا. يمكنك حذفها في أي وقت من
+          إعدادات المتصفح: «مسح بيانات الموقع». مسحها يعني البدء من جديد.
+        </p>
+
+        <h2>2. التحليلات</h2>
+        <p>
+          التحليلات معطّلة افتراضياً. إذا فعّلها مشغّل الموقع (عبر إعداد
+          <code>web/analytics-config.js</code>) فقد تُرسل أحداث مجهولة مثل: فتح الصفحة،
+          بدء الجولة، إكمال مستوى، مشاركة النتيجة، واستلام الهدية — دون اسمك أو بريدك أو
+          محتوى رسائلك. قد يعتمد ذلك على Plausible أو Google Analytics 4 أو نقطة نهاية
+          خاصة، وكلها اختيارية.
+        </p>
+        <p>
+          عند تعطيل التحليلات (الوضع الحالي) لا تُجرى أي طلبات تحليلية، وتُحفظ الأحداث
+          الأخيرة في ذاكرة الصفحة فقط لأغراض التطوير.
+        </p>
+
+        <h2>3. اللعب الجماعي والصوت</h2>
+        <p>
+          عند إنشاء مجموعة أو الانضمام إليها، يتم تبادل الاتصال مباشرة بين المتصفحات
+          (WebRTC) عبر خدمة إشارات PeerJS. اسم اللاعب الذي تكتبه يظهر لباقي أعضاء المجموعة.
+          الرسائل النصية والصوت تُنقل بين المشاركين، ولا نحتفظ بنسخة منها على خادم.
+          لا تشارك كود مجموعتك مع أشخاص لا تثق بهم.
+        </p>
+
+        <h2>4. خدمات خارجية</h2>
+        <ul>
+          <li><strong>GitHub Pages</strong> لاستضافة الموقع واللعبة.</li>
+          <li><strong>Google Fonts</strong> لتحميل خط Cairo (قد يتصل بخوادم Google).</li>
+          <li><strong>PeerJS / WebRTC</strong> للاتصال بين اللاعبين عند استخدام المجموعات.</li>
+          <li><strong>Plausible / Google Analytics</strong> فقط إذا فُعّلت التحليلات.</li>
+        </ul>
+        <p>تخضع هذه الخدمات لسياسات الخصوصية الخاصة بها.</p>
+
+        <h2>5. الأطفال</h2>
+        <p>
+          اللعبة لا تجمع بيانات شخصية ولا تتطلب حساباً. ننصح بإشراف الأهل على الأطفال
+          الصغار، خصوصاً عند استخدام الدردشة الصوتية مع أشخاص آخرين.
+        </p>
+
+        <h2>6. حقوقك وتحكمك</h2>
+        <ul>
+          <li>يمكنك حذف كل البيانات المحلية من إعدادات المتصفح.</li>
+          <li>يمكنك تعطيل التخزين المؤقت أو حذفه من أدوات المتصفح.</li>
+          <li>يمكنك اللعب دون إنشاء مجموعة أو استخدام المايك.</li>
+        </ul>
+
+        <h2>7. التغييرات والتواصل</h2>
+        <p>
+          قد نحدّث هذه السياسة عند إضافة ميزات جديدة. سيظهر تاريخ التحديث أعلى الصفحة.
+          لأي سؤال أو طلب يتعلق بالخصوصية، افتح
+          <a href="https://github.com/ashrafnsali-bit/MyBUPGI/issues" target="_blank" rel="noopener">صفحة المشاكل على GitHub</a>.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>© <span id="year">2026</span> MyBUPGI</div>
+      <nav aria-label="روابط التذييل">
+        <a href="./">الرئيسية</a>
+        <a href="docs/">اللعبة</a>
+        <a href="https://github.com/ashrafnsali-bit/MyBUPGI" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="web/analytics-config.js"></script>
+  <script src="web/analytics.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

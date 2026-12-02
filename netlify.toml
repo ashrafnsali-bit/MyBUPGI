@@ -1,0 +1,44 @@
+# MyBUPGI — optional Netlify deployment config.
+# The game also runs unchanged on GitHub Pages (/docs). This file only matters
+# if you connect the repository to Netlify or Cloudflare Pages.
+#
+# Publish the repository root so the landing page, /docs build and /web assets
+# keep the same relative URLs they use on GitHub Pages.
+
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/docs/Build/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/docs/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=600, must-revalidate"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Service-Worker-Allowed = "/"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/web/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), geolocation=(), payment=()"

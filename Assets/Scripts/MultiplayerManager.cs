@@ -245,6 +245,25 @@ public class MultiplayerManager : MonoBehaviour
         peers.Clear();
     }
 
+    /// <summary>
+    /// Called by the browser page whenever the group/chat drawer opens or closes.
+    /// Freezing the world prevents the player from being shot while typing.
+    /// </summary>
+    public void OnBrowserOverlay(string open)
+    {
+        bool isOpen = open == "1" || open == "true" || open == "True";
+        GamePause.SetOverlayPaused(isOpen);
+        Analytics.Track("browser_overlay", "{\"open\":" + (isOpen ? "true" : "false") + "}");
+
+        // Closing the drawer leaves the browser cursor unlocked. Re-capture it
+        // when gameplay resumes so the mouse does not feel "stuck" outside.
+        if (!isOpen && GamePause.GameplayActive && !GamePause.MenuPaused)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
+    }
+
     RemotePeer EnsureRemotePeer(string id, string displayName, int colorSeed)
     {
         RemotePeer existing;

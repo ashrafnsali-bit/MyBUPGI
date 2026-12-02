@@ -1,17 +1,333 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="refresh" content="0; url=docs/">
-    <title>MyBUPGI - Loading Game...</title>
-    <script>
-        window.location.replace("docs/");
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyBUPGI | لعبة تصويب عربية مجانية في المتصفح</title>
+  <meta name="description" content="MyBUPGI لعبة تصويب من منظور الشخص الأول بالعربية: موجات لا تنتهي، قدرات تكتيكية، هدية يومية، ومجموعات خاصة مع أصدقائك. العب مجاناً في المتصفح بدون تحميل.">
+  <meta name="theme-color" content="#070b12">
+  <link rel="canonical" href="https://ashrafnsali-bit.github.io/MyBUPGI/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MyBUPGI">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:url" content="https://ashrafnsali-bit.github.io/MyBUPGI/">
+  <meta property="og:title" content="MyBUPGI | تصويب عربي في المتصفح">
+  <meta property="og:description" content="موجات لا تنتهي، قدرات تكتيكية، ومجموعات خاصة مع أصدقائك. العب مجاناً بدون تحميل وبدون تسجيل.">
+  <meta property="og:image" content="https://ashrafnsali-bit.github.io/MyBUPGI/web/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MyBUPGI — لعبة تصويب عربية في المتصفح">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MyBUPGI | تصويب عربي في المتصفح">
+  <meta name="twitter:description" content="موجات لا تنتهي، قدرات تكتيكية، ومجموعات خاصة مع أصدقائك. العب مجاناً.">
+  <meta name="twitter:image" content="https://ashrafnsali-bit.github.io/MyBUPGI/web/og-cover.png">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="web/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="web/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="web/site.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "MyBUPGI",
+    "alternateName": "ماي بوبجي",
+    "url": "https://ashrafnsali-bit.github.io/MyBUPGI/",
+    "description": "لعبة تصويب عربية من منظور الشخص الأول تعمل في المتصفح: موجات متصاعدة، قدرات تكتيكية، هدايا يومية، ومجموعات خاصة مع دردشة نصية وصوتية.",
+    "image": "https://ashrafnsali-bit.github.io/MyBUPGI/web/og-cover.png",
+    "inLanguage": "ar",
+    "genre": ["First-person shooter", "Action"],
+    "gamePlatform": ["Web browser", "PC"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Any (WebGL browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "MyBUPGI" }
+  }
+  </script>
 </head>
-<body style="background-color: #1a1a1a; color: #fff; font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0;">
-    <div style="text-align: center;">
-        <h2>🎮 جاري تشغيل اللعبة...</h2>
-        <p>إذا لم تفتح اللعبة تلقائياً، <a href="docs/" style="color: #4CAF50; font-weight: bold;">اضغط هنا للدخول للعبة</a>.</p>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="MyBUPGI الرئيسية">
+        <span class="brand-mark">M</span>
+        <span>MY<em>BUPGI</em></span>
+      </a>
+      <nav class="nav" aria-label="التنقل">
+        <a href="#features">المزايا</a>
+        <a href="#how">كيف تلعب</a>
+        <a href="#multiplayer">اللعب الجماعي</a>
+        <a href="#faq">الأسئلة</a>
+      </nav>
+      <a class="btn btn-sm" href="docs/" data-track="play_click" aria-label="العب MyBUPGI الآن">▶ العب الآن</a>
     </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow"><span class="dot"></span> متاحة الآن في المتصفح · v1.6.3</span>
+          <h1>ابدأ المعركة<br><span class="gold">بدون تحميل</span></h1>
+          <p class="lead">
+            لعبة تصويب عربية من منظور الشخص الأول. اصمد أمام موجات الأعداء،
+            استخدم السونار وبطء الزمن والاندفاع، والعب مع أصدقائك في مجموعة خاصة —
+            كل ذلك من المتصفح.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="docs/" data-track="play_click">▶ العب مجاناً</a>
+            <a class="btn btn-ghost" href="#how">كيف تلعب؟</a>
+          </div>
+          <div class="hero-meta">
+            <span><span class="dot"></span> بدون تسجيل</span>
+            <span>🖥️ يعمل على الكمبيوتر</span>
+            <span>👥 حتى 8 لاعبين</span>
+            <span>💾 حفظ تلقائي للتقدم</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="web/og-cover.png" width="1200" height="630" alt="واجهة لعبة MyBUPGI — تصويب عربي في المتصفح" fetchpriority="high">
+          <div class="play-badge">
+            <span>جاهز للعب في ثوانٍ</span>
+            <strong>WebGL · مجاناً</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="stats" aria-label="معلومات سريعة">
+        <div class="stat"><b>∞</b><span>موجات متصاعدة</span></div>
+        <div class="stat"><b>4</b><span>قدرات تكتيكية</span></div>
+        <div class="stat"><b>8</b><span>لاعبين في المجموعة</span></div>
+        <div class="stat"><b>0</b><span>تحميل أو تسجيل</span></div>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">لماذا MyBUPGI؟</div>
+          <h2>لعبة سريعة، عربية، وتفتح فوراً</h2>
+          <p>كل ما تحتاجه لتبدأ جولة هو متصفح. لا متجر، لا تحديثات، ولا حساب.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+            </div>
+            <h3>موجات لا تنتهي</h3>
+            <p>كل مستوى يقدّم تشكيلة أعداء مختلفة: هجوم مباشر، أسراب سريعة، قناصة، ومدرّعون. كلما صمدت، زاد التحدي.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+            </div>
+            <h3>قدرات تكتيكية</h3>
+            <p>اندفاع سريع، درع طاقة، سونار لكشف الأعداء، وبطء زمن يمنحك ثواني حاسمة. استخدمها بذكاء.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7"/><path d="M12 2v13M7 7l5-5 5 5"/></svg>
+            </div>
+            <h3>هدية يومية</h3>
+            <p>افتح اللعبة كل يوم واستلم نقاطاً وقنابل وصحة. تقدمك ومكافآتك محفوظة تلقائياً على جهازك.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>مجموعات خاصة</h3>
+            <p>أنشئ مجموعة بكود من 6 أرقام، وشارك الرابط على واتساب. ترتيب النقاط ودردشة نصية وصوتية أثناء اللعب.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 18 9 5 9-5"/></svg>
+            </div>
+            <h3>تقدم محفوظ</h3>
+            <p>لا تفقد مستواك عند إغلاق المتصفح. اللعبة تحفظ آخر مستوى ونقاطك وأفضل نتيجة على جهازك.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+            </div>
+            <h3>عربي بالكامل</h3>
+            <p>واجهة وقوائم ورسائل بالعربية من اليمين لليسار، مع أسماء لاعبين عربية في اللعب الجماعي.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">ابدأ في 30 ثانية</div>
+          <h2>كيف تلعب</h2>
+          <p>اضغط «العب الآن»، انتظر تحميل أول مرة، ثم اضغط زر البدء. بعدها كل شيء فوري.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <h3>افتح اللعبة</h3>
+            <p>اضغط «العب مجاناً». يعمل MyBUPGI في Chrome أو Edge أو Firefox على الكمبيوتر.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h3>استلم هديتك</h3>
+            <p>من القائمة الرئيسية اضغط «استلام هدية اليوم» لتحصل على نقاط وقنابل وصحة قبل الجولة.</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h3>اصمد أطول وقت</h3>
+            <p>كل مستوى ينتهي عند القضاء على كل الأعداء. راقب صحتك ودرعك، واستخدم القدرات في اللحظات الحرجة.</p>
+          </div>
+        </div>
+
+        <div class="split" style="margin-top:26px">
+          <table class="controls-table" aria-label="أزرار التحكم">
+            <thead>
+              <tr><th>الإجراء</th><th>التحكم</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>الحركة</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td></tr>
+              <tr><td>التصويب / الإطلاق</td><td>الماوس · الزر الأيسر</td></tr>
+              <tr><td>إعادة التعبئة</td><td><kbd>R</kbd></td></tr>
+              <tr><td>قنبلة</td><td><kbd>G</kbd></td></tr>
+              <tr><td>الاندفاع</td><td><kbd>Shift</kbd> أو <kbd>Q</kbd></td></tr>
+              <tr><td>قفز مزدوج</td><td><kbd>Space</kbd> أثناء الهواء</td></tr>
+              <tr><td>سونار</td><td><kbd>X</kbd></td></tr>
+              <tr><td>بطء الزمن</td><td><kbd>F</kbd></td></tr>
+              <tr><td>إيقاف مؤقت</td><td><kbd>Esc</kbd> أو <kbd>P</kbd></td></tr>
+            </tbody>
+          </table>
+          <div>
+            <div class="note" style="margin-bottom:14px">
+              <strong>نصيحة للبداية:</strong> لا تجرِ نحو الأعداء مباشرة. استخدم السونار <kbd style="font-family:monospace">X</kbd> لتعرف أماكنهم، ثم استدر من غطاء إلى غطاء.
+            </div>
+            <div class="note">
+              <strong>عن الجوال:</strong> اللعبة مصمّمة حالياً للكيبورد والماوس. دعم اللمس قيد التطوير، وأفضل تجربة على شاشة كمبيوتر.
+            </div>
+            <div class="note" style="margin-top:14px;border-color:rgba(255,201,60,.3);background:rgba(255,201,60,.07);color:#ffe6a3">
+              <strong>أول تحميل:</strong> قد يستغرق بعض الثواني حسب سرعة الإنترنت. بعدها يخزّن المتصفح ملفات اللعبة لتصبح الفتحات التالية أسرع.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="multiplayer">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">العب مع أصدقائك</div>
+          <h2>مجموعة خاصة بكود واحد</h2>
+          <p>أنشئ مجموعة، انسخ الكود أو رابط الدعوة، وشاركه على واتساب. من ينضم يظهر اسمه وترتيبه في القائمة.</p>
+        </div>
+        <div class="split">
+          <div class="card" style="padding:28px">
+            <h3 style="margin-top:0">ماذا تحصل داخل المجموعة؟</h3>
+            <ul style="margin:0;padding-inline-start:20px;color:var(--muted);font-size:15px;line-height:2">
+              <li>حتى 8 لاعبين في غرفة واحدة.</li>
+              <li>دردشة نصية عربية داخل اللعبة.</li>
+              <li>دردشة صوتية عبر المتصفح.</li>
+              <li>قائمة أعضاء وترتيب نقاط مباشر.</li>
+              <li>دخول مباشر برابط دعوة يحتوي كود المجموعة.</li>
+            </ul>
+          </div>
+          <div class="card" style="padding:28px">
+            <h3 style="margin-top:0">كيف تنشئ مجموعة؟</h3>
+            <ol style="margin:0;padding-inline-start:20px;color:var(--muted);font-size:15px;line-height:2">
+              <li>من أسفل الشاشة اضغط <strong style="color:#fff">👥 المجموعات</strong>.</li>
+              <li>اكتب اسمك ثم اضغط <strong style="color:#fff">إنشاء مجموعة جديدة</strong>.</li>
+              <li>انسخ الكود أو رابط الدعوة وأرسله لأصدقائك.</li>
+              <li>عندما يظهرون في القائمة، ابدأ الجولة.</li>
+            </ol>
+            <div class="note" style="margin-top:16px">
+              اللعب الجماعي يعمل بشكل أفضل على شبكة ثابتة. إذا لم يتصل صديقك، جرّبا إعادة المحاولة أو شبكة أخرى.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">أسئلة شائعة</div>
+          <h2>قبل أن تبدأ</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>هل اللعبة مجانية؟</summary>
+            <p>نعم، مجانية بالكامل. لا تحتاج حساباً ولا بطاقة دفع ولا تثبيت أي برنامج.</p>
+          </details>
+          <details>
+            <summary>هل تعمل على الجوال؟</summary>
+            <p>اللعبة تُفتح على متصفح الجوال، لكن التحكم الحالي مصمّم للكيبورد والماوس. دعم اللمس قيد التطوير، ولذلك ننصح بتجربتها على الكمبيوتر حالياً.</p>
+          </details>
+          <details>
+            <summary>لماذا يستغرق التحميل بعض الوقت في أول مرة؟</summary>
+            <p>لأن ملفات اللعبة ثلاثية الأبعاد تُحمّل عند فتحها أول مرة. بعد ذلك يخزّنها المتصفح محلياً، وتصبح الفتحات التالية أسرع بكثير.</p>
+          </details>
+          <details>
+            <summary>هل يتم حفظ تقدمي؟</summary>
+            <p>نعم. آخر مستوى ونقاطك وأفضل نتيجة تُحفظ في متصفحك تلقائياً. إذا مسحت بيانات الموقع فستبدأ من جديد.</p>
+          </details>
+          <details>
+            <summary>كيف أوقف اللعبة مؤقتاً؟</summary>
+            <p>اضغط <kbd style="font-family:monospace">Esc</kbd> أو <kbd style="font-family:monospace">P</kbd>. ستظهر قائمة الاستئناف والإعدادات وطريقة اللعب.</p>
+          </details>
+          <details>
+            <summary>هل يمكنني اللعب مع أصدقائي على أجهزة مختلفة؟</summary>
+            <p>نعم، عبر «المجموعات» وكود الدعوة. اللعب الجماعي يعمل عبر المتصفح ولا يحتاج تثبيتاً.</p>
+          </details>
+          <details>
+            <summary>أين أبلغ عن مشكلة؟</summary>
+            <p>افتح <a href="https://github.com/ashrafnsali-bit/MyBUPGI/issues" target="_blank" rel="noopener">صفحة المشاكل على GitHub</a> واكتب وصفاً مختصراً لما حدث ونوع المتصفح.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="cta">
+          <div>
+            <h2>جاهز للجولة الأولى؟</h2>
+            <p>افتح اللعبة الآن، استلم هديتك اليومية، واكسر أفضل نتيجة لك.</p>
+          </div>
+          <a class="btn btn-gold" href="docs/" data-track="play_click">▶ ابدأ اللعب</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>© <span id="year">2026</span> MyBUPGI · صُنعت للعب في المتصفح.</div>
+      <nav aria-label="روابط التذييل">
+        <a href="docs/">اللعبة</a>
+        <a href="privacy.html">الخصوصية</a>
+        <a href="https://github.com/ashrafnsali-bit/MyBUPGI" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/ashrafnsali-bit/MyBUPGI/issues" target="_blank" rel="noopener">الدعم</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="web/analytics-config.js"></script>
+  <script src="web/analytics.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>

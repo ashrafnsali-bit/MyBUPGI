@@ -53,5 +53,8 @@ sysinfo.txt
 *.apk
 *.unitypackage
 
+# Local publish folder produced by tools/prepare-dist.ps1
+/dist/
+
 # Crashlytics generated file
 crashlytics-build.properties

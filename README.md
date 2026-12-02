@@ -2,7 +2,9 @@
 
 لعبة تصويب من منظور الشخص الأول (FPS) مثيرة، تم تطويرها باستخدام محرك **Unity**. تتميز اللعبة بتجربة قتال سريعة، ذكاء اصطناعي متطور للأعداء، وواجهة مستخدم عصرية.
 
-### 🚀 [اضغط هنا لتجربة اللعبة مباشرة في المتصفح](https://ashrafnsali-bit.github.io/MyBUPGI/)
+### 🚀 [اضغط هنا لتجربة اللعبة مباشرة في المتصفح](https://ashrafnsali-bit.github.io/MyBUPGI/docs/)
+
+الصفحة الرئيسية التعريفية: https://ashrafnsali-bit.github.io/MyBUPGI/
 
 ---
 
@@ -51,6 +53,61 @@
 - **G**: إلقاء قنبلة يدوية (Grenade).
 - **C**: الانحناء (Crouch).
 - **L**: قفل الماوس داخل اللعبة.
+- **Esc / P**: إيقاف مؤقت (قائمة الاستئناف، الإعدادات، طريقة اللعب).
+
+---
+
+## 🗂️ بنية الموقع (Site layout)
+
+| المسار | الوصف |
+| --- | --- |
+| `/` | صفحة هبوط عربية (SEO + Open Graph + JSON-LD + PWA) |
+| `/docs/` | نسخة اللعبة (WebGL) |
+| `/web/` | CSS وصور وأكواد التحليلات المشتركة |
+| `/sw.js` | Service Worker يخزّن ملفات البناء لتسريع الفتح التالي |
+| `/privacy.html` | سياسة الخصوصية |
+| `/manifest.webmanifest` | بيانات PWA والأيقونات |
+| `/_headers`, `/netlify.toml` | إعدادات التخزين المؤقت عند النشر على Netlify / Cloudflare Pages |
+
+> ⚠️ **مهم:** Unity يعيد كتابة `docs/index.html` عند كل بناء. المصدر المعتمد للصفحة هو
+> `web/game-page.html`، وسكربت البناء `Assets/Editor/GitHubGameExport.cs` يستعيده تلقائياً
+> بعد البناء. لا تعدّل `docs/index.html` مباشرة.
+
+## 📈 التحليلات (Analytics)
+
+التحليلات معطّلة افتراضياً ولا تُجري أي طلب شبكي. لتفعيلها، عدّل `web/analytics-config.js`:
+
+```js
+window.MYBUPGI_ANALYTICS = {
+  plausibleDomain: "mybupgi.com", // أو
+  ga4: "G-XXXXXXXXXX",            // أو
+  endpoint: ""                     // أي خادم يستقبل JSON
+};
+```
+
+الأحداث المرسلة: `page_view`, `game_loaded`, `game_start`, `level_complete`, `run_end`,
+`gift_claim`, `share_result`, `pause_open`, `restart_level`, `back_to_menu`, `browser_overlay`,
+`outbound_click`. راجع الأحداث محلياً عبر `window.__mybupgiEvents` في الكونسول.
+
+## 🚀 البناء والنشر
+
+```powershell
+# 1) بناء WebGL (Unity batch) — يستعيد صفحة اللعبة المخصصة تلقائياً
+& "C:\Program Files\Unity\Hub\Editor\6000.4.6f1\Editor\Unity.exe" `
+  -batchmode -quit -projectPath . -executeMethod GitHubGameExport.BuildWebGLBatch
+
+# 2) التحقق من الحجم وتجهيز مجلد نشر اختياري
+powershell -ExecutionPolicy Bypass -File tools/prepare-dist.ps1
+
+# 3) التحقق فقط بدون نسخ
+powershell -ExecutionPolicy Bypass -File tools/prepare-dist.ps1 -SkipCopy
+```
+
+- الضغط: **Brotli + decompression fallback** (يعمل على GitHub Pages دون إعداد خادم).
+- بعد كل بناء، ارفع رقم `buildVersion` في `web/game-page.html` و`sw.js` (`SW_VERSION`) لتجنّب
+  خلط ملفات قديمة وجديدة في ذاكرة المتصفح.
+- GitHub Pages يخدم المشروع من جذر الفرع `main` (المجلد `/docs` للعبة).
+
 
 ---
 

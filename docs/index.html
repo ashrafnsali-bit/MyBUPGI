@@ -5,15 +5,28 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#0b1018">
-    <title>MyBUPGI | لعبة تصويب من منظور الشخص الأول</title>
+    <title>MyBUPGI | العب الآن — لعبة تصويب عربية في المتصفح</title>
 
-    <meta name="description" content="MyBUPGI — لعبة تصويب سريعة في المتصفح: أعداء أذكياء، قنابل، سونار، وموجات متصاعدة. العب الآن مجاناً.">
+    <meta name="description" content="العب MyBUPGI مجاناً في المتصفح: موجات متصاعدة، قدرات تكتيكية، مجموعات خاصة مع الأصدقاء، وهدية يومية. لا تحميل ولا تسجيل.">
+    <link rel="canonical" href="https://ashrafnsali-bit.github.io/MyBUPGI/docs/">
+
     <meta property="og:type" content="website">
-    <meta property="og:title" content="MyBUPGI | أطلق النار الآن">
-    <meta property="og:description" content="لعبة FPS عربية سريعة في المتصفح. ابدأ القتال، اكسر رقمك، وشارك نتيجتك.">
-    <meta property="og:image" content="TemplateData/webmemd-icon.png">
+    <meta property="og:site_name" content="MyBUPGI">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:url" content="https://ashrafnsali-bit.github.io/MyBUPGI/docs/">
+    <meta property="og:title" content="MyBUPGI | العب الآن في المتصفح">
+    <meta property="og:description" content="لعبة FPS عربية سريعة في المتصفح. ابدأ القتال، اكسر رقمك، والعب مع أصدقائك في مجموعة خاصة.">
+    <meta property="og:image" content="https://ashrafnsali-bit.github.io/MyBUPGI/web/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MyBUPGI | العب الآن في المتصفح">
+    <meta name="twitter:description" content="لعبة FPS عربية سريعة في المتصفح. العب مجاناً بدون تحميل.">
+    <meta name="twitter:image" content="https://ashrafnsali-bit.github.io/MyBUPGI/web/og-cover.png">
 
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="icon" href="../web/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../web/apple-touch-icon.png">
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
     <style>
@@ -65,8 +78,24 @@
         border-radius: 14px;
         padding: 22px 26px;
         box-shadow: 0 18px 50px rgba(0,0,0,.55);
+        min-width: 320px;
       }
       #unity-loading-bar #unity-logo { display: none; }
+      #unity-progress-bar-empty {
+        width: 100% !important;
+        height: 10px !important;
+        margin: 8px 0 0 !important;
+        background: rgba(255, 255, 255, 0.12) !important;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      #unity-progress-bar-full {
+        height: 10px !important;
+        margin: 0 !important;
+        background: linear-gradient(90deg, #ffc93c, #ffb020) !important;
+        border-radius: 999px;
+        transition: width 0.18s ease;
+      }
       .load-title {
         font-size: 26px;
         font-weight: 800;
@@ -78,11 +107,20 @@
         color: #cfd8e3;
         margin-bottom: 14px;
       }
+      .load-percent {
+        margin-top: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #ffc93c;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
       .load-controls {
         font-size: 13px;
         line-height: 2;
         color: #9fb0c3;
         margin-top: 12px;
+        text-align: center;
       }
       #unity-footer {
         height: 44px;
@@ -293,6 +331,18 @@
       #unity-warning div {
         font-family: "Segoe UI", Tahoma, Arial, sans-serif;
       }
+      .back-home {
+        color: #9fb0c3;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        margin-inline-end: 14px;
+      }
+      .back-home:hover { color: #ffc93c; }
+      @media (max-width: 560px) {
+        .back-home { display: none; }
+        #unity-build-title { font-size: 13px; }
+      }
     </style>
   </head>
   <body>
@@ -305,15 +355,19 @@
         <div id="unity-progress-bar-empty">
           <div id="unity-progress-bar-full"></div>
         </div>
+        <div class="load-percent" id="load-percent">0%</div>
         <div class="load-controls">
           WASD تحرك &nbsp;•&nbsp; ماوس تصويب &nbsp;•&nbsp; R تعبئة &nbsp;•&nbsp; G قنبلة<br>
-          X سونار &nbsp;•&nbsp; F بطء الزمن &nbsp;•&nbsp; Shift اندفاع &nbsp;•&nbsp; L قفل الماوس
+          X سونار &nbsp;•&nbsp; F بطء الزمن &nbsp;•&nbsp; Shift اندفاع &nbsp;•&nbsp; Esc إيقاف مؤقت
         </div>
       </div>
       <div id="unity-warning"> </div>
       <div id="unity-footer">
         <div id="unity-logo-title-footer"></div>
-        <div id="unity-build-title">MyBUPGI | النسخة العربية</div>
+        <div style="display:flex; align-items:center;">
+          <a class="back-home" href="../">← الرئيسية</a>
+          <div id="unity-build-title">MyBUPGI | النسخة العربية 1.6.3</div>
+        </div>
         <div class="mp-footer-actions">
           <button id="mp-group-btn" class="mp-pill-btn" type="button">👥 المجموعات</button>
           <button id="mp-chat-btn" class="mp-pill-btn" type="button">💬 الدردشة <span id="mp-chat-badge"></span></button>
@@ -383,8 +437,10 @@
       </div>
     </div>
 
+    <script src="analytics-config.js"></script>
+    <script src="analytics.js"></script>
     <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-    <script src="multiplayer.js?v=1.6.1"></script>
+    <script src="multiplayer.js?v=1.6.3"></script>
     <script>
       var canvas = document.querySelector("#unity-canvas");
 
@@ -411,7 +467,7 @@
       // Cache-busting: bump this whenever the WebGL build is rebuilt so browsers
       // never mix an old loader/framework with a new wasm/data file (that mismatch
       // shows up as "RangeError: Maximum call stack size exceeded at invoke_iii").
-      var buildVersion = "1.6.2";
+      var buildVersion = "1.6.3";
       var v = "?v=" + buildVersion;
       var loaderUrl = buildUrl + "/docs.loader.js" + v;
       var config = {
@@ -422,7 +478,7 @@
         streamingAssetsUrl: "StreamingAssets",
         companyName: "MyBUPGI",
         productName: "MyBUPGI",
-        productVersion: "1.6.2",
+        productVersion: "1.6.3",
         showBanner: unityShowBanner
       };
 
@@ -445,18 +501,41 @@
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
           document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
+          var pct = document.querySelector("#load-percent");
+          if (pct) pct.textContent = Math.round(progress * 100) + "%";
         }).then((unityInstance) => {
           document.querySelector("#unity-loading-bar").style.display = "none";
           if (window.MyBUPGI_MP) window.MyBUPGI_MP.attachUnity(unityInstance);
           document.querySelector("#unity-fullscreen-button").onclick = () => {
             unityInstance.SetFullscreen(1);
           };
+
+          // Pointer-lock loss is the browser's real "Esc": report it so the pause
+          // menu opens instead of leaving the player frozen with a loose cursor.
+          document.addEventListener("pointerlockchange", function () {
+            if (!document.pointerLockElement) {
+              try { unityInstance.SendMessage("PauseMenu", "OnPointerLockLost", ""); } catch (e) {}
+            }
+          });
+
+          if (typeof window.mybupgiTrack === "function") {
+            window.mybupgiTrack("game_loaded", { version: buildVersion });
+          }
         }).catch((message) => {
           unityShowBanner(message, 'error');
+          if (typeof window.mybupgiTrack === "function") {
+            window.mybupgiTrack("game_load_error", { message: String(message).slice(0, 120) });
+          }
         });
       };
 
       document.body.appendChild(script);
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("../sw.js").catch(function () {});
+        });
+      }
     </script>
   </body>
 </html>
